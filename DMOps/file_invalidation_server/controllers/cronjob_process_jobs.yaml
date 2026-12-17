@@ -15,10 +15,6 @@ spec:
             image: registry.paas.cern.ch/file-invalidation-tool/file-invalidation-tool:latest
             imagePullPolicy: Always
             command: ["python3", "fi_manager/process_jobs.py"]
-          - name: integrity-log-processor
-            image: registry.paas.cern.ch/file-invalidation-tool/file-invalidation-tool:test
-            imagePullPolicy: Always
-            command: ["python3", "file_integrity_checker/process_jobs.py"]
             env:
                 - name: SECRET_KEY
                   valueFrom:
@@ -60,12 +56,5 @@ spec:
                     secretKeyRef:
                       name: django-db-password
                       key: DB_PASSWORD
-            volumeMounts:
-                - name: integrity-input-file
-                  mountPath: /shared-data-integrity
-          volumes:
-            - name: integrity-input-file
-              persistentVolumeClaim:
-                claimName: integrity-input-file-pvc
           restartPolicy: Never
           serviceAccountName: job-reader
